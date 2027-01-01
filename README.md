@@ -1,32 +1,34 @@
-# Boilerplate: Fullstack with Sass
+# Agent-ready
 
-## Setup
+Form & Field is a fictional clothing retailer used to demonstrate a storefront that people can browse directly, and that an external operator can research without turning the shop into a chat interface.
 
-### What's included
-
-This repo includes:
-
-* frontend routing via react-router
-* an auth0 setup waiting to be configured
-* database connection scaffolding (Knex + SQLite)
-* React Query client setup
-* configuration for Vitest and testing library
-* configuration for preprocessing css with tailwind support
-
-### Installation
-
-#### **From the Github UI**
-
-See the instructions [here](https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template) to use Github's feature to create a new repo from a template.
+## Run
 
 ```
-git clone [your-project-ssh-address]
-cd [your-project-name]
-npm install # to install dependencies
-npm run dev # to start the dev server
+npm install --legacy-peer-deps
+npm run dev
 ```
 
-You can find the server running on [http://localhost:3000](http://localhost:3000) and the client running on [http://localhost:5173](http://localhost:5173).
+The client runs on [http://localhost:5173](http://localhost:5173). The server runs on [http://localhost:3000](http://localhost:3000).
 
----
-[Provide feedback on this repo](https://docs.google.com/forms/d/e/1FAIpQLSfw4FGdWkLwMLlUaNQ8FtP2CTJdGDUv6Xoxrh19zIrJSkvT4Q/viewform?usp=pp_url&entry.1958421517=boilerplate-fullstack)
+## Shopper paths
+
+- Direct collection: `/`
+- Product: `/products/relaxed-linen-shirt`
+- Referral-style arrival: `/?utm_source=chatgpt.com`
+
+A referral signal changes the overview only. It does not change product facts or grant authority.
+
+## Reviewer path
+
+`/review` is off the shopper path. It repeats a controlled research request against the shop catalogue: search, product retrieval, size check, and delivery calculation. Outcomes come from those checks. No live AI host is connected.
+
+After a run, open the research note and the continuation link from that page.
+
+## Checks
+
+```
+npx tsc --noEmit
+npx vitest run
+npm run build
+```

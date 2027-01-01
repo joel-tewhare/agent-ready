@@ -1,8 +1,8 @@
 # Brief
 
 Work: agent-ready
-Status: draft
-Related: docs/agentic-v2.md
+Status: accepted
+Related: docs/agentic-v2.md, docs/architecture/system-model.md
 Supersedes: none
 
 ## Intent
@@ -32,7 +32,8 @@ When this first version works:
 - A shopper can browse a small catalogue, inspect a product, and use ordinary controls without encountering an AI dashboard.
 - A shopper arriving with a referral-style URL can orient from a concise, truthful overview and still reach the full conventional experience.
 - An external operator can invoke at least one real product capability in a controlled scenario, and the site shows the observed result rather than a prerecorded story.
-- A person can experience a capture-friendly retailer representation that communicates product, evidence, provenance, and brand continuity. It is an experience in its own right, not merely a technical report of agent activity.
+- A portfolio reviewer can repeat that delegated research demonstration. Observable outcomes come from actual capability execution. This does not require a live external AI host, an agent orchestration product, or a particular demonstration mechanism.
+- A person can experience a capture-friendly retailer representation that communicates product, evidence, provenance, and brand continuity. It is an experience in its own right, not merely a technical report of agent activity. The evidence view should feel recognisably produced by the same retailer as the conventional storefront, composed for indirect human experience.
 - Collaborative continuation is available only when meaningful session context actually exists. The first version does not need a fully realised collaborative overlay.
 - Facts stay consistent across presentations. A referral or view request never grants authority. Research never implies a cart change, order, or payment.
 
