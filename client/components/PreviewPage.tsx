@@ -18,7 +18,7 @@ export default function PreviewPage() {
   }
 
   if (context.id === 'direct') {
-    return <Navigate to="/" replace />
+    return <Navigate to="/shop" replace />
   }
 
   const shopView = location.pathname.includes('/products/')

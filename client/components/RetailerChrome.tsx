@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 export default function RetailerChrome({
   children,
-  homeHref = '/',
+  homeHref = '/shop',
 }: {
   children: ReactNode
   homeHref?: string

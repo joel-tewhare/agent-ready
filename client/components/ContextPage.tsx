@@ -13,7 +13,7 @@ export default function ContextPage() {
 
   const index = contexts.findIndex((item) => item.id === context.id) + 1
   const previewHref =
-    context.id === 'direct' ? '/' : `/preview/${context.id}`
+    context.id === 'direct' ? '/shop' : `/preview/${context.id}`
   const shopView = location.pathname.includes('/products/')
     ? 'product'
     : location.pathname.endsWith('/shop') ||

@@ -1,8 +1,13 @@
+import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 
 export default function Layout() {
   const location = useLocation()
   const evidence = location.pathname.startsWith('/evidence/')
+
+  useEffect(() => {
+    document.title = 'Form & Field'
+  }, [])
 
   return (
     <div className={evidence ? 'site site-evidence' : 'site'}>
@@ -10,11 +15,11 @@ export default function Layout() {
         Skip to content
       </a>
       <header className="site-header">
-        <Link to="/" className="wordmark">
+        <Link to="/shop" className="wordmark">
           Form & Field
         </Link>
         <nav aria-label="Primary">
-          <Link to="/">Collection</Link>
+          <Link to="/shop">Collection</Link>
         </nav>
       </header>
       <main id="content">

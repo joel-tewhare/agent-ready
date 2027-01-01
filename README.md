@@ -13,9 +13,10 @@ The client runs on [http://localhost:5173](http://localhost:5173). The server ru
 
 ## Shopper paths
 
-- Direct collection: `/`
+- Agent-Ready homepage: `/`
+- Direct collection: `/shop`
 - Product: `/products/relaxed-linen-shirt`
-- Referral-style arrival: `/?utm_source=chatgpt.com`
+- Referral-style arrival: `/shop?utm_source=chatgpt.com`
 
 A referral signal changes the overview only. It does not change product facts or grant authority.
 

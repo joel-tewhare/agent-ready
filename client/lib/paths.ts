@@ -8,6 +8,6 @@ export function productHref(
 }
 
 export function collectionHref(base: string, referred = false) {
-  const path = base.replace(/\/$/, '') || '/'
+  const path = base.replace(/\/$/, '') || '/shop'
   return referred ? `${path}?utm_source=chatgpt.com` : path
 }

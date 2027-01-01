@@ -1,7 +1,7 @@
 # Plan
 
 Work: project-entrance-and-experience-structure
-Status: draft
+Status: accepted
 Related: docs/briefs/project-entrance-and-experience-structure.md, docs/architecture/system-model.md, docs/closeouts/contextual-portfolio-experience.md
 Supersedes: none
 

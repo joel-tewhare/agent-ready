@@ -1,8 +1,13 @@
+import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { contexts } from '../lib/contexts.ts'
 
 export default function PortfolioLayout() {
   const location = useLocation()
+
+  useEffect(() => {
+    document.title = 'Agent-Ready'
+  }, [])
   const onContext = contexts.some(
     (context) =>
       location.pathname === `/portfolio/${context.id}` ||
@@ -10,17 +15,16 @@ export default function PortfolioLayout() {
   )
 
   return (
-    <div className="folio">
+    <div className="instrument folio">
       <a className="skip-link" href="#content">
         Skip to content
       </a>
       <header className="folio-header">
-        <Link to="/portfolio" className="folio-mark">
-          Agent-ready
+        <Link to="/" className="folio-mark">
+          Agent-Ready
         </Link>
-        <nav aria-label="Portfolio">
-          <Link to="/portfolio">Investigation</Link>
-          <Link to="/portfolio/notes">Notes</Link>
+        <nav aria-label="Project">
+          <Link to="/portfolio/notes">Project notes</Link>
         </nav>
       </header>
       {onContext ? (

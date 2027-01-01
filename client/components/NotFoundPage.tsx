@@ -5,7 +5,7 @@ export default function NotFoundPage() {
     <section className="page">
       <h1>This page is not in the shop</h1>
       <p>
-        <Link to="/">Return to the collection</Link>
+        <Link to="/shop">Return to the collection</Link>
       </p>
     </section>
   )

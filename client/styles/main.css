@@ -11,6 +11,11 @@
   --line: #d8cdbe;
   --focus: #8a4b2f;
   --wash: #e7dfd1;
+  --instrument-canvas: #0c0e10;
+  --instrument-text: #e8eaed;
+  --instrument-muted: #9aa1a9;
+  --instrument-line: #2a2e33;
+  --instrument-cobalt: #4f6bed;
 }
 
 * {
@@ -344,11 +349,131 @@ input:focus-visible,
   border-top: 1px solid var(--line);
 }
 
+body:has(.instrument) {
+  background: var(--instrument-canvas);
+  color: var(--instrument-text);
+}
+
+.instrument {
+  min-height: 100vh;
+  background: var(--instrument-canvas);
+  color: var(--instrument-text);
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+}
+
+.instrument h1,
+.instrument h2,
+.instrument h3 {
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.instrument .skip-link {
+  background: var(--instrument-text);
+  color: var(--instrument-canvas);
+}
+
+.instrument a:focus-visible,
+.instrument button:focus-visible {
+  outline-color: var(--instrument-cobalt);
+}
+
+.instrument main {
+  padding: 0;
+}
+
+.home-main {
+  width: min(42rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding: 4.5rem 0 5rem;
+}
+
+.home-intro {
+  text-align: center;
+  padding: 2.5rem 0 3.2rem;
+}
+
+.home-intro h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  margin: 0 0 1.1rem;
+}
+
+.home-intro p {
+  margin: 0 auto 1.8rem;
+  max-width: 34rem;
+  color: var(--instrument-text);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.start-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--instrument-cobalt);
+  color: #f7f8ff;
+  text-decoration: none;
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.7rem;
+}
+
+.home-contexts {
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--instrument-line);
+}
+
+.home-contexts h2,
+.notes-contexts h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.8rem;
+}
+
+.home-contexts h2 {
+  text-align: center;
+}
+
+.home-contexts ol,
+.notes-contexts ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.home-contexts li,
+.notes-contexts li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.home-contexts svg,
+.notes-contexts svg {
+  margin-top: 0.2rem;
+  color: var(--instrument-text);
+}
+
+.home-contexts h3,
+.notes-contexts h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.home-contexts p,
+.notes-contexts p {
+  margin: 0;
+  color: var(--instrument-muted);
+}
+
 .folio {
   min-height: 100vh;
-  background: #eef1f2;
-  color: #1c2428;
-  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
 }
 
 .folio-header,
@@ -364,18 +489,23 @@ input:focus-visible,
   align-items: baseline;
   gap: 1rem;
   padding: 1.4rem 0 1rem;
-  border-bottom: 1px solid #cfd6d8;
+  border-bottom: 1px solid var(--instrument-line);
 }
 
 .folio-mark {
-  font-family: 'Iowan Old Style', Palatino, 'Palatino Linotype', serif;
-  font-size: 1.3rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
 .folio-header nav {
   display: flex;
   gap: 1.1rem;
+}
+
+.folio-header nav a {
+  color: var(--instrument-muted);
+  text-decoration: none;
 }
 
 .folio-page {
@@ -391,16 +521,17 @@ input:focus-visible,
 
 .context-nav-link {
   text-decoration: none;
-  background: #e2e7e8;
-  color: #314047;
+  background: transparent;
+  color: var(--instrument-muted);
   padding: 0.4rem 0.7rem;
-  border-radius: 999px;
+  border: 1px solid var(--instrument-line);
   font-size: 0.92rem;
 }
 
 .context-nav-link.is-active {
-  background: #314047;
-  color: #f4f7f7;
+  background: transparent;
+  color: var(--instrument-text);
+  border-color: #6d7480;
 }
 
 .context-toolbar {
@@ -419,12 +550,13 @@ input:focus-visible,
 
 .context-toolbar p {
   margin: 0;
-  color: #4d646c;
+  color: var(--instrument-muted);
 }
 
 .preview-action {
-  border: 1px solid #b7c2c6;
-  background: #f7f8f8;
+  border: 1px solid var(--instrument-line);
+  background: transparent;
+  color: var(--instrument-text);
   padding: 0.55rem 0.8rem;
   text-decoration: none;
   white-space: nowrap;
@@ -432,7 +564,7 @@ input:focus-visible,
 
 .context-footnote {
   margin-top: 0.9rem;
-  color: #4d646c;
+  color: var(--instrument-muted);
   font-size: 0.9rem;
 }
 
@@ -441,15 +573,7 @@ input:focus-visible,
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-size: 0.72rem;
-  color: #4d646c;
-}
-
-.folio h1,
-.folio h2,
-.preview-shell h1,
-.preview-shell h2 {
-  font-family: 'Iowan Old Style', Palatino, 'Palatino Linotype', serif;
-  font-weight: 500;
+  color: var(--instrument-muted);
 }
 
 .folio h1 {
@@ -463,33 +587,57 @@ input:focus-visible,
   max-width: 40rem;
 }
 
-.context-index {
-  list-style: none;
-  padding: 0;
-  margin: 2.5rem 0 0;
-  display: grid;
-  gap: 1.6rem;
-}
-
-.context-index li,
 .folio-notes section {
   padding-top: 1.1rem;
-  border-top: 1px solid #cfd6d8;
+  border-top: 1px solid var(--instrument-line);
 }
 
-.folio-honesty {
-  color: #4d646c;
-  font-size: 0.95rem;
+.folio-notes h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.45rem;
 }
 
-.folio-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+.notes-contexts {
+  margin: 2rem 0 0.4rem;
 }
 
-.folio-actions a {
+.notes-return {
+  margin-top: 2rem;
+}
+
+.notes-return a {
   text-underline-offset: 0.2em;
+}
+
+.instrument .environment {
+  color: #1c2428;
+}
+
+.instrument .environment h1,
+.instrument .environment h2,
+.instrument .environment .price,
+.instrument .environment .wordmark,
+.preview-shell h1,
+.preview-shell h2 {
+  font-family: 'Iowan Old Style', Palatino, 'Palatino Linotype', serif;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.instrument .environment-retailer,
+.instrument .environment-return,
+.instrument .environment-shop {
+  color: var(--ink);
+}
+
+.instrument .environment h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  line-height: 1.02;
+  max-width: none;
+}
+
+.instrument .environment-operator {
+  color: #e7eef0;
 }
 
 .environment {
@@ -748,7 +896,6 @@ input:focus-visible,
   .product-layout,
   .fact-list div,
   .site-header,
-  .folio-header,
   .context-toolbar,
   .recommend-card {
     grid-template-columns: 1fr;
@@ -762,5 +909,13 @@ input:focus-visible,
 
   h1 {
     font-size: 2.3rem;
+  }
+
+  .home-main {
+    padding-top: 2.8rem;
+  }
+
+  .home-intro {
+    padding-top: 1.2rem;
   }
 }

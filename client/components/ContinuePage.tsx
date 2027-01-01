@@ -16,7 +16,7 @@ export default function ContinuePage() {
           the collection directly.
         </p>
         <p>
-          <Link to="/">Go to the collection</Link>
+          <Link to="/shop">Go to the collection</Link>
         </p>
       </section>
     )

@@ -12,7 +12,7 @@ import ProductVisual from './ProductVisual.tsx'
 export default function ProductPage({
   slug: slugProp,
   prepared,
-  collectionHref = '/',
+  collectionHref = '/shop',
   onShopInteract,
 }: {
   slug?: string
