@@ -1,6 +1,6 @@
 export const projectIntro = {
   title: 'Agent-Ready',
-  body: 'An exploration of frontend development in an evolving web. Inspired by the rise of AI agents, this project considers new ways to experience websites through the example of a fictional clothing retailer.',
+  body: 'This project considers what the rise of AI agents means for a user’s frontend experience and explores ways that websites could make the most of it, using our fictional clothing retailer as an example.',
 }
 
 export const contextOverviews = [
@@ -8,29 +8,30 @@ export const contextOverviews = [
     id: 'direct',
     name: 'Direct',
     explanation:
-      'Explore a website independently through a conventional frontend.',
+      'Visiting a website independently through its conventional frontend.',
   },
   {
     id: 'referred',
     name: 'Referred',
     explanation:
-      'Experience a website that adapts to an arrival from an AI recommendation.',
+      'Website information tailored for external recommendations, such as AI-powered searches.',
   },
   {
     id: 'delegated',
     name: 'Delegated',
     explanation:
-      'Explore how an agent can operate a website on someone’s behalf.',
+      'Websites provide capabilities and frontend components for agents acting on someone’s behalf.',
   },
   {
     id: 'mediated',
     name: 'Mediated',
     explanation:
-      'Experience website-generated content within another application.',
+      'Experiencing website-generated content within another application.',
   },
   {
     id: 'collaborative',
     name: 'Collaborative',
-    explanation: 'Continue an experience that an agent has already begun.',
+    explanation:
+      'A hybrid frontend experience that combines conventional website interactions with information gathered by AI agents.',
   },
 ] as const

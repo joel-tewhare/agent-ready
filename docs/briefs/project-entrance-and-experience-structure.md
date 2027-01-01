@@ -53,7 +53,7 @@ The default entrance is an Agent-Ready information homepage. It is simple, centr
 
 Agent-Ready
 
-An exploration of frontend development in an evolving web. Inspired by the rise of AI agents, this project considers new ways to experience websites through the example of a fictional clothing retailer.
+This project considers what the rise of AI agents means for a user’s frontend experience and explores ways that websites could make the most of it, using our fictional clothing retailer as an example.
 
 Get started
 
@@ -61,11 +61,11 @@ Get started sits beneath the introduction and leads into the guided experience a
 
 Below that, a concise overview titled Five ways to experience the web presents each context with a relevant icon, heading, and short explanation:
 
-- Direct: Explore a website independently through a conventional frontend.
-- Referred: Experience a website that adapts to an arrival from an AI recommendation.
-- Delegated: Explore how an agent can operate a website on someone's behalf.
-- Mediated: Experience website-generated content within another application.
-- Collaborative: Continue an experience that an agent has already begun.
+- Direct: Visiting a website independently through its conventional frontend.
+- Referred: Website information tailored for external recommendations, such as AI-powered searches.
+- Delegated: Websites provide capabilities and frontend components for agents acting on someone's behalf.
+- Mediated: Experiencing website-generated content within another application.
+- Collaborative: A hybrid frontend experience that combines conventional website interactions with information gathered by AI agents.
 
 The homepage avoids hero imagery, technical terminology, marketing language, and elaborate navigation. The supplied mockup remains approved compositional and information-hierarchy direction for this entrance: centred composition, generous whitespace, restrained typography, relevant icons, and a clear Get started action.
 
@@ -75,7 +75,7 @@ The homepage overview is introductory. Get started is the deliberate entry into 
 
 The guided interface keeps persistent context navigation, the established contextual environments, and the distinction between Agent-Ready, those environments, and Form & Field. It focuses on experiencing the project rather than repeatedly introducing its overall purpose. A clearly identifiable Project notes action sits in the top-right corner.
 
-Project notes begin with the same approachable introduction and five context explanations as the homepage. Deeper supporting information follows: engineering foundations, industry research and influences, original frontend design experiments, established, simulated and experimental behaviour, and relevant limitations and boundaries. A clear Return to experience action restores the previous context and relevant research and session context rather than restarting the journey.
+Project notes begin with the same approachable introduction and five context explanations as the homepage. Deeper supporting information follows: research notes, exploring implementation possibilities, and relevant limitations and boundaries. A clear Return to experience action restores the previous context and relevant research and session context rather than restarting the journey.
 
 The homepage and project notes reuse the same introduction and context descriptions so those texts are not independently maintained.
 

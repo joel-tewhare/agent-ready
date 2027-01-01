@@ -28,33 +28,11 @@ export default function PortfolioNotesPage() {
       </section>
 
       <section>
-        <h2>Engineering foundations</h2>
+        <h2>Research Notes</h2>
         <p>
-          Form & Field owns product truth. Catalogue facts, size checks,
-          delivery calculations, recorded activity, research notes, and session
-          records come from the retailer. Agent-Ready presents those records; it
-          does not invent them.
-        </p>
-        <p>
-          A referral signal, portfolio action, or environment preview may change
-          presentation only. None of those signals grants authority. Research
-          can record what the shop checked. It does not add a cart item, place
-          an order, or take payment.
-        </p>
-        <p>
-          A research note keeps the time of its checks. Current stock is a
-          separate fact and is shown again before any later decision.
-        </p>
-      </section>
-
-      <section>
-        <h2>Industry research and influences</h2>
-        <p>
-          The investigation is informed by public work on how websites can
-          participate when people arrive through agents, or when agents operate
-          a site on someone’s behalf. These sources are research context. Form
-          & Field does not implement them, and this project does not treat its
-          own conventions as industry standards.
+          While some of these are inventive experiences, they are informed by
+          public work on how websites can participate when people arrive through
+          agents, or when agents operate a site on someone’s behalf.
         </p>
         <ul className="notes-refs">
           <li>
@@ -80,9 +58,7 @@ export default function PortfolioNotesPage() {
             </a>
             {' '}
             is a Community Group proposal for pages to expose JavaScript tools
-            to agents, including collaborative use in the same interface. It is
-            not a finished web standard, and this project does not implement
-            it.
+            to agents, including collaborative use in the same interface.
           </li>
           <li>
             <a
@@ -119,54 +95,96 @@ export default function PortfolioNotesPage() {
             catalogue rather than publishing this markup.
           </li>
         </ul>
-      </section>
-
-      <section>
-        <h2>Original frontend design experiments</h2>
-        <p>
-          The five contextual environments are original compositions for this
-          investigation: independent storefront use, arrival from a
-          recommendation, operator research, a research note received elsewhere,
-          and return with prepared work.
-        </p>
-        <p>
-          Referral-aware presentation uses only what the arrival signal
-          communicates. The research note is composed as a Form & Field
-          representation, not a bare activity log. Continuation appears only
-          when a real session exists, then yields to ordinary shopping.
-        </p>
-        <p>
-          The Agent-Ready homepage, guided interface, and project notes use an
-          original midnight-instrument identity, distinct from Form & Field.
-          That identity was informed by precision-instrument references such as
-          Linear and Mercury on{' '}
-          <a
-            href="https://styles.refero.design/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Refero Styles
-          </a>
-          . Those references informed original work; they were not reproduced.
+        <p className="notes-footnote">
+          These sources are research context. Form & Field does not implement
+          them, and this project does not treat its own conventions as industry
+          standards.
         </p>
       </section>
 
-      <section>
-        <h2>Established, simulated, and experimental behaviour</h2>
+      <section className="notes-possibilities">
+        <h2>Exploring implementation possibilities</h2>
         <p>
-          Catalogue browsing, product facts, size checks, referral presentation,
-          recorded research, research notes, and session continuation are
-          established retailer behaviour.
+          Websites already adapt their frontend to different screen sizes and
+          user preferences. Could they also adapt based on how a person or an
+          AI agent is experiencing the website?
+        </p>
+
+        <h3>URL-based presentation</h3>
+        <p>
+          Websites can receive information through URL parameters. For example,
+          links shared through ChatGPT may include{' '}
+          <code>utm_source=chatgpt.com</code>, which identifies a referral
+          source.
         </p>
         <p>
-          The browser, assistant, operator, and conversation settings are
-          labelled stand-ins. They demonstrate participation without becoming
-          browser, assistant, or operator products. No live external AI host is
-          connected.
+          A website could use this information to adapt its presentation for
+          visitors arriving through an AI recommendation. Potential future
+          conventions could include:
+        </p>
+        <ul>
+          <li>
+            <code>?view=agent</code> for an agent-oriented interface.
+          </li>
+          <li>
+            <code>?view=evidence</code> for a representation designed to be
+            shared externally.
+          </li>
+          <li>
+            <code>?mode=collaborative</code> for a combined human and agent
+            experience.
+          </li>
+        </ul>
+
+        <h3>Agent-oriented frontend components</h3>
+        <p>
+          Rather than requiring agents to navigate interfaces designed
+          exclusively for people, websites could make purpose-built capabilities
+          and frontend components available for agent interaction.
         </p>
         <p>
-          The referral query, research-note continuation, and five-context
-          framing are experimental conventions for this investigation.
+          These could support activities such as product research, availability
+          checks and the presentation of observed outcomes, while drawing from
+          the same underlying information as the conventional frontend.
+        </p>
+
+        <h3>Portable website experiences</h3>
+        <p>
+          Website-generated content could become part of an experience taking
+          place outside the website itself.
+        </p>
+        <p>
+          This might include captured visual representations, structured product
+          information or interactive components presented within an external
+          application.
+        </p>
+        <p>
+          It creates an opportunity for websites to retain elements of their own
+          design identity even when people experience them indirectly.
+        </p>
+
+        <h3>Collaborative frontend experiences</h3>
+        <p>
+          A person arriving at a website after an agent has completed research
+          could be presented with relevant findings alongside the conventional
+          frontend.
+        </p>
+        <p>
+          This would require an appropriate mechanism for transferring or
+          restoring context between environments.
+        </p>
+
+        <h3>Shared foundations</h3>
+        <p>
+          These approaches do not necessarily require separate websites.
+          Different frontend experiences could share the same underlying data,
+          capabilities and design foundations, adapting their presentation to
+          the interaction context.
+        </p>
+        <p>
+          I think this opens up some interesting possibilities, especially for
+          businesses, who could maintain strong brand identity even if their
+          normal frontend is not being experienced by a user directly.
         </p>
       </section>
 
