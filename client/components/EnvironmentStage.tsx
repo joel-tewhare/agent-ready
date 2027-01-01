@@ -75,83 +75,7 @@ export default function EnvironmentStage({
   }
 
   if (contextId === 'delegated') {
-    const noteHref = preview ? '/preview/mediated' : '/portfolio/mediated'
-    return (
-      <div className="environment environment-operator">
-        <div className="operator-chrome">
-          <p>Research workspace · Simulated</p>
-        </div>
-        <div className="operator-body">
-          <section>
-            <p className="operator-kicker">On behalf of a shopper</p>
-            <h2>Relaxed linen shirt, size L</h2>
-            <p>Budget NZ$150 delivered</p>
-          </section>
-          <ol className="capability-list">
-            {capabilities.map((capability) => (
-              <li key={capability}>
-                <span>{capability}</span>
-                <span>
-                  {research.data?.activity
-                    ? 'Observed'
-                    : research.isPending
-                      ? 'Running'
-                      : 'Ready'}
-                </span>
-              </li>
-            ))}
-          </ol>
-          <button
-            type="button"
-            onClick={() =>
-              research.mutate({
-                query: 'relaxed linen',
-                size: 'L',
-                budgetNzd: 150,
-              })
-            }
-          >
-            Run retailer checks
-          </button>
-          {research.isPending ? (
-            <p className="status">The retailer is running the checks…</p>
-          ) : null}
-          {research.error ? (
-            <p className="status">The retailer checks could not be completed.</p>
-          ) : null}
-          {research.data?.activity ? (
-            <section className="operator-outcomes">
-              <h3>Observed outcomes</h3>
-              <ol className="activity-list">
-                {research.data.activity.map((event) => (
-                  <li key={event.id}>
-                    <strong>{outcomeLabel(event.outcome)}</strong>
-                    <span>{event.summary}</span>
-                    <time dateTime={event.createdAt}>
-                      {formatCheckedAt(event.createdAt)}
-                    </time>
-                  </li>
-                ))}
-              </ol>
-              {research.data.evidence ? (
-                <p>
-                  Evidence prepared. No purchase.{' '}
-                  <Link to={noteHref}>Open retailer note</Link>
-                </p>
-              ) : research.data && !research.data.evidence ? (
-                <p className="status">
-                  {research.data.message ?? 'No product matched the research request.'}
-                </p>
-              ) : null}
-            </section>
-          ) : (
-            <p className="operator-idle">
-              Outcomes appear only after the retailer checks run.
-            </p>
-          )}
-        </div>
-      </div>
-    )
+    return <DelegatedStage preview={preview} research={research} />
   }
 
   if (contextId === 'mediated') {
@@ -160,6 +84,109 @@ export default function EnvironmentStage({
 
   return (
     <CollaborativeStage slug={slug} shopView={shopView} preview={preview} />
+  )
+}
+
+function DelegatedStage({
+  preview,
+  research,
+}: {
+  preview: boolean
+  research: ReturnType<typeof useRunResearch>
+}) {
+  const noteHref = preview ? '/preview/mediated' : '/portfolio/mediated'
+  const rememberedSessionId = readRememberedSession() ?? ''
+  const rememberedEvidenceId = readRememberedEvidence()
+  const restored = useSession(research.data ? '' : rememberedSessionId)
+  const activity = research.data?.activity ?? restored.data?.activity
+  const evidenceReady = Boolean(
+    research.data?.evidence ||
+      (!research.data && rememberedEvidenceId && restored.data),
+  )
+  const unmatched = Boolean(
+    (research.data && !research.data.evidence) ||
+      (!research.data && restored.data && !rememberedEvidenceId),
+  )
+
+  return (
+    <div className="environment environment-operator">
+      <div className="operator-chrome">
+        <p>Research workspace · Simulated</p>
+      </div>
+      <div className="operator-body">
+        <section>
+          <p className="operator-kicker">On behalf of a shopper</p>
+          <h2>Relaxed linen shirt, size L</h2>
+          <p>Budget NZ$150 delivered</p>
+        </section>
+        <ol className="capability-list">
+          {capabilities.map((capability) => (
+            <li key={capability}>
+              <span>{capability}</span>
+              <span>
+                {activity
+                  ? 'Observed'
+                  : research.isPending
+                    ? 'Running'
+                    : 'Ready'}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <button
+          type="button"
+          onClick={() =>
+            research.mutate({
+              query: 'relaxed linen',
+              size: 'L',
+              budgetNzd: 150,
+            })
+          }
+        >
+          Run retailer checks
+        </button>
+        {research.isPending ? (
+          <p className="status">The retailer is running the checks…</p>
+        ) : null}
+        {research.error ? (
+          <p className="status">The retailer checks could not be completed.</p>
+        ) : null}
+        {!research.data && rememberedSessionId && restored.isLoading ? (
+          <p className="status">Loading the recorded retailer checks…</p>
+        ) : null}
+        {activity ? (
+          <section className="operator-outcomes">
+            <h3>Observed outcomes</h3>
+            <ol className="activity-list">
+              {activity.map((event) => (
+                <li key={event.id}>
+                  <strong>{outcomeLabel(event.outcome)}</strong>
+                  <span>{event.summary}</span>
+                  <time dateTime={event.createdAt}>
+                    {formatCheckedAt(event.createdAt)}
+                  </time>
+                </li>
+              ))}
+            </ol>
+            {evidenceReady ? (
+              <p>
+                Evidence prepared. No purchase.{' '}
+                <Link to={noteHref}>Open retailer note</Link>
+              </p>
+            ) : unmatched ? (
+              <p className="status">
+                {research.data?.message ??
+                  'No product matched the research request.'}
+              </p>
+            ) : null}
+          </section>
+        ) : (
+          <p className="operator-idle">
+            Outcomes appear only after the retailer checks run.
+          </p>
+        )}
+      </div>
+    </div>
   )
 }
 

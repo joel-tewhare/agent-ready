@@ -520,6 +520,9 @@ body:has(.instrument) {
 }
 
 .context-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   text-decoration: none;
   background: transparent;
   color: var(--instrument-muted);
@@ -554,12 +557,12 @@ body:has(.instrument) {
 }
 
 .preview-action {
-  border: 1px solid var(--instrument-line);
-  background: transparent;
-  color: var(--instrument-text);
-  padding: 0.55rem 0.8rem;
-  text-decoration: none;
+  color: var(--instrument-muted);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
   white-space: nowrap;
+  font-size: 0.92rem;
 }
 
 .context-footnote {
@@ -601,12 +604,28 @@ body:has(.instrument) {
   margin: 2rem 0 0.4rem;
 }
 
+.notes-refs {
+  margin: 0.8rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+}
+
+.notes-refs a,
+.folio-notes a {
+  text-underline-offset: 0.18em;
+}
+
 .notes-return {
   margin-top: 2rem;
 }
 
 .notes-return a {
-  text-underline-offset: 0.2em;
+  display: inline-flex;
+  border: 1px solid var(--instrument-line);
+  padding: 0.55rem 0.85rem;
+  text-decoration: none;
 }
 
 .instrument .environment {

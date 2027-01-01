@@ -1,7 +1,7 @@
 # Pass 1
 
 Work: project-entrance-and-experience-structure
-Status: ready for review
+Status: accepted
 Related: docs/plans/project-entrance-and-experience-structure.md, docs/briefs/project-entrance-and-experience-structure.md
 Supersedes: none
 

@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { contexts } from '../lib/contexts.ts'
+import { rememberGuidedPath } from '../lib/journey.ts'
+import ContextIcon from './ContextIcon.tsx'
 
 export default function PortfolioLayout() {
   const location = useLocation()
@@ -13,6 +15,12 @@ export default function PortfolioLayout() {
       location.pathname === `/portfolio/${context.id}` ||
       location.pathname.startsWith(`/portfolio/${context.id}/`),
   )
+
+  useEffect(() => {
+    if (onContext) {
+      rememberGuidedPath(`${location.pathname}${location.search}`)
+    }
+  }, [location.pathname, location.search, onContext])
 
   return (
     <div className="instrument folio">
@@ -29,7 +37,7 @@ export default function PortfolioLayout() {
       </header>
       {onContext ? (
         <nav className="context-nav" aria-label="Interaction contexts">
-          {contexts.map((context, index) => (
+          {contexts.map((context) => (
             <NavLink
               key={context.id}
               to={`/portfolio/${context.id}`}
@@ -37,7 +45,8 @@ export default function PortfolioLayout() {
                 isActive ? 'context-nav-link is-active' : 'context-nav-link'
               }
             >
-              {String(index + 1).padStart(2, '0')} {context.name}
+              <ContextIcon id={context.id} size={16} />
+              {context.name}
             </NavLink>
           ))}
         </nav>
