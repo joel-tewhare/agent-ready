@@ -79,6 +79,15 @@ Operational language should continue to say what happened. Simulated environment
 
 Form & Field keeps its warm editorial retail character. The portfolio layer uses a complementary investigation-folio identity. Exact navigation, composition, framing, and explanation surfaces remain open until this brief governs later work.
 
+Accepted after Pass 1 review:
+
+- Direct product browsing and ordinary shopping stay inside the simulated browser in the portfolio. The independent Direct preview opens the ordinary storefront.
+- Contextual journeys in the portfolio should not unexpectedly drop the reviewer out of the portfolio.
+- Mediated reuses the existing retailer-generated evidence representation, including product truth, observed outcomes, provenance, and historical status.
+- Collaborative prepared research is immediately discoverable when a real session exists, then yields primary place to ordinary shopping as the human interacts.
+- The simulated assistant does not offer controls that imply unprovided assistant functionality.
+- Referred may adapt retailer presentation from the referral signal only.
+
 ## Scope
 
 In:

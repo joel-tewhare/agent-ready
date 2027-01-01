@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useCheckAvailability, useProduct } from '../hooks/useCatalogue.ts'
 import {
@@ -9,8 +9,19 @@ import {
 } from '../lib/presentation.ts'
 import ProductVisual from './ProductVisual.tsx'
 
-export default function ProductPage() {
-  const { slug = '' } = useParams()
+export default function ProductPage({
+  slug: slugProp,
+  prepared,
+  collectionHref = '/',
+  onShopInteract,
+}: {
+  slug?: string
+  prepared?: ReactNode
+  collectionHref?: string
+  onShopInteract?: () => void
+}) {
+  const { slug: slugParam = '' } = useParams()
+  const slug = slugProp ?? slugParam
   const [params] = useSearchParams()
   const referred = isReferralVisit(`?${params.toString()}`)
   const { data, isLoading, error } = useProduct(slug)
@@ -20,13 +31,15 @@ export default function ProductPage() {
   function selectSize(nextSize: string) {
     setSize(nextSize)
     check.reset()
+    onShopInteract?.()
   }
 
   if (isLoading) return <p className="status">Loading this piece…</p>
   if (error || !data) {
     return (
       <p className="status">
-        This product could not be loaded. <Link to="/">Return to the collection</Link>
+        This product could not be loaded.{' '}
+        <Link to={collectionHref}>Return to the collection</Link>
       </p>
     )
   }
@@ -93,7 +106,10 @@ export default function ProductPage() {
 
           <button
             type="button"
-            onClick={() => check.mutate({ productId: product.id, size })}
+            onClick={() => {
+              onShopInteract?.()
+              check.mutate({ productId: product.id, size })
+            }}
           >
             Check size {size}
           </button>
@@ -112,6 +128,7 @@ export default function ProductPage() {
           {check.error ? (
             <p className="status">The size check could not be completed.</p>
           ) : null}
+          {prepared}
         </div>
       </div>
     </article>

@@ -58,6 +58,12 @@ Out:
 - Mock-first external seams stay uncrossed.
 - Accepted Form & Field character: editorial identity, information utility, and warm retail experience.
 - Accepted investigation-folio character for the portfolio layer: complementary, quieter, and documentary.
+- Direct shopping in the portfolio stays inside the simulated browser; the independent Direct preview is the ordinary storefront.
+- Portfolio contextual journeys keep the reviewer in the portfolio unless they open an independent preview or otherwise choose to leave.
+- Mediated reuses the existing retailer evidence representation rather than a parallel note.
+- Collaborative prepared research is prominent when a real session exists, then yields to ordinary shopping.
+- Simulated assistant environments do not imply unprovided assistant controls.
+- Referral presentation uses only what the referral signal legitimately communicates.
 
 ## External seams not crossed
 

@@ -1,31 +1,50 @@
-import { Link, useParams } from 'react-router'
-import { getContext } from '../lib/contexts.ts'
+import { useLocation, useParams } from 'react-router'
+import { contexts, getContext } from '../lib/contexts.ts'
 import EnvironmentStage from './EnvironmentStage.tsx'
 import NotFoundPage from './NotFoundPage.tsx'
 
 export default function ContextPage() {
-  const { context: contextId } = useParams()
+  const location = useLocation()
+  const { slug } = useParams()
+  const contextId = location.pathname.split('/')[2]
   const context = getContext(contextId)
 
   if (!context) return <NotFoundPage />
 
+  const index = contexts.findIndex((item) => item.id === context.id) + 1
+  const previewHref =
+    context.id === 'direct' ? '/' : `/preview/${context.id}`
+  const shopView = location.pathname.includes('/products/')
+    ? 'product'
+    : location.pathname.endsWith('/shop') ||
+        location.pathname.endsWith('/collection')
+      ? 'catalogue'
+      : 'environment'
+
   return (
     <div className="folio-page context-page">
-      <p className="folio-kicker">{context.environment}</p>
-      <h1>{context.name}</h1>
-      <p className="folio-lede">{context.summary}</p>
-      <p className="folio-honesty">{context.honesty}</p>
-      <p className="folio-actions">
+      <div className="context-toolbar">
+        <div>
+          <h1>{context.name}</h1>
+          <p>{context.summary}</p>
+        </div>
         <a
-          href={`/preview/${context.id}`}
+          className="preview-action"
+          href={previewHref}
           target="_blank"
           rel="noreferrer"
         >
-          Preview full screen
+          Open environment
         </a>
-        <Link to="/portfolio">Return to the investigation</Link>
+      </div>
+      <EnvironmentStage
+        contextId={context.id}
+        slug={slug}
+        shopView={shopView}
+      />
+      <p className="context-footnote">
+        {String(index).padStart(2, '0')} / 05 · {context.honesty}
       </p>
-      <EnvironmentStage contextId={context.id} />
     </div>
   )
 }

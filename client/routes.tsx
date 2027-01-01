@@ -24,9 +24,32 @@ export default createRoutesFromElements(
     <Route path="portfolio" element={<PortfolioLayout />}>
       <Route index element={<PortfolioPage />} />
       <Route path="notes" element={<PortfolioNotesPage />} />
-      <Route path=":context" element={<ContextPage />} />
+      <Route path="direct" element={<ContextPage />} />
+      <Route path="direct/products/:slug" element={<ContextPage />} />
+      <Route path="referred" element={<ContextPage />} />
+      <Route path="referred/shop" element={<ContextPage />} />
+      <Route path="referred/shop/products/:slug" element={<ContextPage />} />
+      <Route path="delegated" element={<ContextPage />} />
+      <Route path="mediated" element={<ContextPage />} />
+      <Route path="collaborative" element={<ContextPage />} />
+      <Route path="collaborative/collection" element={<ContextPage />} />
+      <Route path="collaborative/products/:slug" element={<ContextPage />} />
     </Route>
-    <Route path="preview/:context" element={<PreviewPage />} />
+    <Route path="preview/direct" element={<PreviewPage />} />
+    <Route path="preview/referred" element={<PreviewPage />} />
+    <Route path="preview/referred/shop" element={<PreviewPage />} />
+    <Route
+      path="preview/referred/shop/products/:slug"
+      element={<PreviewPage />}
+    />
+    <Route path="preview/delegated" element={<PreviewPage />} />
+    <Route path="preview/mediated" element={<PreviewPage />} />
+    <Route path="preview/collaborative" element={<PreviewPage />} />
+    <Route path="preview/collaborative/collection" element={<PreviewPage />} />
+    <Route
+      path="preview/collaborative/products/:slug"
+      element={<PreviewPage />}
+    />
     <Route path="*" element={<NotFoundPage />} />
   </>,
 )

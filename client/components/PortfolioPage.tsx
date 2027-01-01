@@ -24,7 +24,11 @@ export default function PortfolioPage() {
             <p className="folio-honesty">{context.honesty}</p>
             <p className="folio-actions">
               <Link to={`/portfolio/${context.id}`}>Enter this context</Link>
-              <a href={`/preview/${context.id}`} target="_blank" rel="noreferrer">
+              <a
+                href={context.id === 'direct' ? '/' : `/preview/${context.id}`}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Preview full screen
               </a>
             </p>

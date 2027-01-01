@@ -37,7 +37,9 @@ Agent-ready is a clothing-retailer investigation for direct shoppers, people rep
 - Simulated or experimental behaviour is labelled as such.
 - Portfolio and engineering explanation stays off the shopper path.
 - A full-screen environment preview presents that environment without the portfolio wrapping it.
+- Portfolio contextual journeys keep the reviewer in the portfolio unless they open an independent preview or otherwise choose to leave.
 - Retailer-generated representations may be reused across environments only as projections of the same product truth, provenance, and brand identity.
+- A referral signal may change presentation only to the extent of what that signal legitimately communicates.
 
 ## Authority / state
 

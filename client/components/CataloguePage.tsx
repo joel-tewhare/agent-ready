@@ -1,9 +1,14 @@
 import { Link, useSearchParams } from 'react-router'
 import { useProducts } from '../hooks/useCatalogue.ts'
+import { productHref } from '../lib/paths.ts'
 import { formatNzd, isReferralVisit } from '../lib/presentation.ts'
 import ProductVisual from './ProductVisual.tsx'
 
-export default function CataloguePage() {
+export default function CataloguePage({
+  basePath = '',
+}: {
+  basePath?: string
+}) {
   const { data, isLoading, error } = useProducts()
   const [params] = useSearchParams()
   const referred = isReferralVisit(`?${params.toString()}`)
@@ -39,11 +44,7 @@ export default function CataloguePage() {
         {data.map((product) => (
           <li key={product.id}>
             <Link
-              to={
-                referred
-                  ? `/products/${product.slug}?utm_source=chatgpt.com`
-                  : `/products/${product.slug}`
-              }
+              to={productHref(basePath, product.slug, referred)}
               className="product-card"
             >
               <ProductVisual
