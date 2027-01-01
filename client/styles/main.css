@@ -1,3 +1,966 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --ivory: #f3eee4;
+  --paper: #faf6ef;
+  --ink: #221d18;
+  --muted: #6a6158;
+  --olive: #545333;
+  --line: #d8cdbe;
+  --focus: #8a4b2f;
+  --wash: #e7dfd1;
+  --instrument-canvas: #0c0e10;
+  --instrument-text: #e8eaed;
+  --instrument-muted: #9aa1a9;
+  --instrument-line: #2a2e33;
+  --instrument-cobalt: #4f6bed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header,
+.site-footer,
+.page,
+.evidence-sheet {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.6rem 0 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark,
+h1,
+h2,
+.price {
+  font-family: 'Iowan Old Style', Palatino, 'Palatino Linotype', serif;
+  font-weight: 500;
+}
+
+.wordmark {
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.site-header nav a,
+.site-footer a {
+  text-underline-offset: 0.2em;
+}
+
+main {
+  flex: 1;
+  padding: 2.4rem 0 3.5rem;
+}
+
+.hero,
+.referral-panel,
+.review-page,
+.continue-page {
+  max-width: 38rem;
+  margin-bottom: 2.8rem;
+}
+
+.eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--olive);
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  line-height: 1.02;
+  margin: 0.35rem 0 0.9rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.25rem;
+}
+
+.lede,
+.hero p,
+.referral-panel p,
+.review-page p,
+.continue-page p {
+  max-width: 38rem;
+}
+
+.product-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.8rem 1.4rem;
+}
+
+.product-card {
+  display: grid;
+  gap: 0.85rem;
+  text-decoration: none;
+}
+
+.product-card p {
+  margin: 0.15rem 0;
+  color: var(--muted);
+}
+
+.product-visual {
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.product-visual-cloth {
+  height: 320px;
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / 22%), transparent 42%),
+    linear-gradient(180deg, rgb(0 0 0 / 8%), transparent 28%),
+    var(--cloth);
+}
+
+.product-visual-large .product-visual-cloth {
+  height: min(72vh, 680px);
+}
+
+.product-visual figcaption {
+  padding: 0.65rem 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.product-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.product-copy .price {
+  font-size: 1.35rem;
+  margin-top: 0;
+}
+
+.fact-list {
+  display: grid;
+  gap: 0;
+  margin: 1.4rem 0;
+}
+
+.fact-list div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+}
+
+.fact-list dt {
+  color: var(--muted);
+}
+
+.fact-list dd {
+  margin: 0;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 1.4rem 0 1rem;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+}
+
+.size-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.size-row label {
+  min-width: 3rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 0.45rem 0.7rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.size-row label:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.size-row input {
+  position: absolute;
+  opacity: 0;
+}
+
+button,
+.size-row label {
+  font: inherit;
+}
+
+button {
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  padding: 0.85rem 1.15rem;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+.size-row label:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.status {
+  margin-top: 1rem;
+}
+
+.activity-list {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.activity-list li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.activity-list time,
+.activity-list span {
+  color: var(--muted);
+}
+
+.evidence-sheet {
+  background: var(--paper);
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+  border: 1px solid var(--line);
+  max-width: 760px;
+}
+
+.site-evidence main {
+  padding-top: 1.4rem;
+}
+
+.site-evidence .product-visual-large .product-visual-cloth {
+  height: 280px;
+}
+
+.evidence-sheet-compact {
+  max-width: 36rem;
+}
+
+.evidence-sheet-compact .product-visual-cloth {
+  height: 180px;
+}
+
+.evidence-sheet-compact h2 {
+  font-size: 1.8rem;
+  margin: 0.2rem 0 0.6rem;
+}
+
+.prepared-summary {
+  margin: 0.6rem 0 0.8rem;
+  padding-left: 1.1rem;
+}
+
+.prepared-slot details {
+  margin-top: 0.4rem;
+}
+
+.prepared-slot summary {
+  cursor: pointer;
+}
+
+.site-evidence .site-header nav,
+.site-evidence .site-footer {
+  display: none;
+}
+
+.site-footer {
+  padding: 1.5rem 0 2rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+.review-result {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+body:has(.instrument) {
+  background: var(--instrument-canvas);
+  color: var(--instrument-text);
+}
+
+.instrument {
+  min-height: 100vh;
+  background: var(--instrument-canvas);
+  color: var(--instrument-text);
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+}
+
+.instrument h1,
+.instrument h2,
+.instrument h3 {
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.instrument .skip-link {
+  background: var(--instrument-text);
+  color: var(--instrument-canvas);
+}
+
+.instrument a:focus-visible,
+.instrument button:focus-visible {
+  outline-color: var(--instrument-cobalt);
+}
+
+.instrument main {
+  padding: 0;
+}
+
+.home-main {
+  width: min(42rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding: 4.5rem 0 5rem;
+}
+
+.home-intro {
+  text-align: center;
+  padding: 2.5rem 0 3.2rem;
+}
+
+.home-intro h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  margin: 0 0 1.1rem;
+}
+
+.home-intro p {
+  margin: 0 auto 1.8rem;
+  max-width: 34rem;
+  color: var(--instrument-text);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.start-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--instrument-cobalt);
+  color: #f7f8ff;
+  text-decoration: none;
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.7rem;
+}
+
+.home-contexts {
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--instrument-line);
+}
+
+.home-contexts h2,
+.notes-contexts h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.8rem;
+}
+
+.home-contexts h2 {
+  text-align: center;
+}
+
+.home-contexts ol,
+.notes-contexts ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.home-contexts li,
+.notes-contexts li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.home-contexts svg,
+.notes-contexts svg {
+  margin-top: 0.2rem;
+  color: var(--instrument-text);
+}
+
+.home-contexts h3,
+.notes-contexts h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.home-contexts p,
+.notes-contexts p {
+  margin: 0;
+  color: var(--instrument-muted);
+}
+
+.folio {
+  min-height: 100vh;
+}
+
+.folio-header,
+.folio-page,
+.context-nav {
+  width: min(1040px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.folio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.4rem 0 1rem;
+  border-bottom: 1px solid var(--instrument-line);
+}
+
+.folio-mark {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.folio-header nav {
+  display: flex;
+  gap: 1.1rem;
+}
+
+.folio-header nav a {
+  color: var(--instrument-muted);
+  text-decoration: none;
+}
+
+.folio-page {
+  padding: 1.6rem 0 3rem;
+}
+
+.context-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 1rem 0 0;
+}
+
+.context-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  background: transparent;
+  color: var(--instrument-muted);
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--instrument-line);
+  font-size: 0.92rem;
+}
+
+.context-nav-link.is-active {
+  background: transparent;
+  color: var(--instrument-text);
+  border-color: #6d7480;
+}
+
+.context-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.context-toolbar h1 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  max-width: none;
+  margin-bottom: 0.25rem;
+}
+
+.context-toolbar p {
+  margin: 0;
+  color: var(--instrument-muted);
+}
+
+.preview-action {
+  color: var(--instrument-muted);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+.context-footnote {
+  margin-top: 0.9rem;
+  color: var(--instrument-muted);
+  font-size: 0.9rem;
+}
+
+.folio-kicker {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--instrument-muted);
+}
+
+.folio h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.08;
+  max-width: 18ch;
+}
+
+.folio-lede,
+.folio-notes p {
+  max-width: 40rem;
+}
+
+.folio-notes section {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--instrument-line);
+}
+
+.folio-notes h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.45rem;
+}
+
+.folio-notes h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 1.15rem 0 0.35rem;
+}
+
+.notes-footnote {
+  margin: 1rem 0 0;
+  color: var(--instrument-muted);
+  font-size: 0.9rem;
+}
+
+.notes-possibilities ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 40rem;
+}
+
+.folio-notes code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.notes-contexts {
+  margin: 2rem 0 0.4rem;
+}
+
+.notes-refs {
+  margin: 0.8rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+}
+
+.notes-refs a,
+.folio-notes a {
+  text-underline-offset: 0.18em;
+}
+
+.notes-return {
+  margin-top: 2rem;
+}
+
+.notes-return a {
+  display: inline-flex;
+  border: 1px solid var(--instrument-line);
+  padding: 0.55rem 0.85rem;
+  text-decoration: none;
+}
+
+.instrument .environment {
+  color: #1c2428;
+}
+
+.instrument .environment h1,
+.instrument .environment h2,
+.instrument .environment .price,
+.instrument .environment .wordmark,
+.preview-shell h1,
+.preview-shell h2 {
+  font-family: 'Iowan Old Style', Palatino, 'Palatino Linotype', serif;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.instrument .environment-retailer,
+.instrument .environment-return,
+.instrument .environment-shop {
+  color: var(--ink);
+}
+
+.instrument .environment h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  line-height: 1.02;
+  max-width: none;
+}
+
+.instrument .environment-operator {
+  color: #e7eef0;
+}
+
+.environment {
+  margin-top: 0.4rem;
+  border: 1px solid #c5ced1;
+  background: #f7f8f8;
+  overflow: hidden;
+}
+
+.browser-chrome,
+.assistant-chrome,
+.operator-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid #c5ced1;
+}
+
+.browser-chrome span {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #c5ced1;
+}
+
+.browser-chrome p,
+.assistant-chrome p,
+.operator-chrome p {
+  margin: 0;
+  color: #4d646c;
+  font-size: 0.85rem;
+}
+
+.environment-retailer {
+  background: var(--ivory);
+  color: var(--ink);
+  min-height: 0;
+}
+
+.environment-retailer .site-header,
+.environment-retailer-body {
+  width: min(1120px, calc(100% - 2rem));
+}
+
+.environment-retailer-body {
+  margin-inline: auto;
+  padding: 1.2rem 0 1.6rem;
+}
+
+.assistant-mark {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1.5px solid #7d8b90;
+  border-radius: 50%;
+}
+
+.assistant-body {
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.8rem;
+  background: #fff;
+}
+
+.bubble {
+  margin: 0;
+  max-width: 34rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 1rem;
+}
+
+.bubble-user {
+  justify-self: end;
+  background: #eceff0;
+}
+
+.bubble-assistant {
+  background: transparent;
+  padding-left: 0;
+}
+
+.recommend-card {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.9rem;
+}
+
+.recommend-swatch {
+  height: 7.5rem;
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / 22%), transparent 42%),
+    linear-gradient(180deg, rgb(0 0 0 / 8%), transparent 28%),
+    var(--cloth);
+}
+
+.mediated-note {
+  max-width: 36rem;
+}
+
+.mediated-swatch {
+  height: 8.5rem;
+  margin: 0.8rem 0 1rem;
+}
+
+.environment-operator {
+  background: #1d272b;
+  color: #e7eef0;
+  border-color: #314047;
+}
+
+.operator-chrome {
+  border-bottom-color: #314047;
+}
+
+.operator-chrome p,
+.operator-kicker,
+.operator-idle,
+.capability-list span:last-child {
+  color: #b7c5c9;
+}
+
+.operator-body {
+  padding: 1.1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.operator-kicker {
+  margin: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.capability-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.capability-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid #314047;
+}
+
+.environment-operator button {
+  justify-self: start;
+  background: #e7eef0;
+  color: #1d272b;
+}
+
+.operator-outcomes {
+  border-top: 1px solid #314047;
+  padding-top: 0.8rem;
+}
+
+.environment-operator .activity-list span,
+.environment-operator .activity-list time,
+.environment-operator a {
+  color: #d5e0e3;
+}
+
+.prepared-slot {
+  margin-top: 1.2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.prepared-slot-prominent {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto 1.2rem;
+  padding: 1.1rem 1.2rem;
+}
+
+.environment-label {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid #c5ced1;
+  color: #4d646c;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.environment-shop,
+.environment-operator .review-page,
+.environment-return .continue-page {
+  padding: 1.2rem;
+}
+
+.environment-shop {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.environment-return {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.conversation {
+  padding: 1.2rem;
+  display: grid;
+  gap: 0.7rem;
+  max-width: 38rem;
+}
+
+.conversation-from {
+  margin: 0.6rem 0 0;
+  color: #4d646c;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.note-placeholder {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 1.1rem 1.2rem;
+}
+
+.preview-shell {
+  min-height: 100vh;
+  background: #f7f8f8;
+}
+
+.preview-shell .environment {
+  margin: 0;
+  border: 0;
+  min-height: 100vh;
+}
+
+.preview-shell .environment {
+  min-height: 100vh;
+}
+
+.preview-collaborative,
+.preview-referred,
+.preview-mediated,
+.preview-delegated {
+  background: #eef1f2;
+}
+
+@media (max-width: 800px) {
+  .product-layout,
+  .fact-list div,
+  .site-header,
+  .context-toolbar,
+  .recommend-card {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .product-visual-cloth,
+  .product-visual-large .product-visual-cloth {
+    height: 340px;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  .home-main {
+    padding-top: 2.8rem;
+  }
+
+  .home-intro {
+    padding-top: 1.2rem;
+  }
+}
