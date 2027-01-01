@@ -1,7 +1,7 @@
 # Plan
 
 Work: contextual-portfolio-experience
-Status: draft
+Status: accepted
 Related: docs/briefs/contextual-portfolio-experience.md, docs/architecture/system-model.md, docs/closeouts/agent-ready-mvp.md
 Supersedes: none
 
