@@ -103,14 +103,15 @@ function DelegatedStage({
   const restored = useSession(
     research.data || !rememberedHandoff ? '' : rememberedSessionId,
   )
-  const activity = research.data?.activity ?? restored.data?.activity
+  const restoredReady = Boolean(restored.data) && !restored.error
+  const activity = research.data?.activity ?? (restoredReady ? restored.data?.activity : undefined)
   const evidenceReady = Boolean(
     research.data?.evidence ||
-      (!research.data && rememberedEvidenceId && restored.data),
+      (!research.data && rememberedEvidenceId && restoredReady),
   )
   const unmatched = Boolean(
     (research.data && !research.data.evidence) ||
-      (!research.data && restored.data && !rememberedEvidenceId),
+      (!research.data && restoredReady && !rememberedEvidenceId),
   )
 
   return (
@@ -158,6 +159,12 @@ function DelegatedStage({
         ) : null}
         {!research.data && rememberedSessionId && restored.isLoading ? (
           <p className="status">Loading the recorded retailer checks…</p>
+        ) : null}
+        {!research.data && rememberedSessionId && restored.error ? (
+          <p className="status">
+            The recorded retailer checks could not be opened. The continuation
+            may have expired.
+          </p>
         ) : null}
         {activity ? (
           <section className="operator-outcomes">
@@ -316,7 +323,7 @@ function MediatedStage({ preview }: { preview: boolean }) {
   return (
     <AssistantShell>
       <p className="bubble bubble-assistant">
-        {data
+        {data && !error
           ? 'Form & Field sent its research note. This is the shop’s record of checks, not a simple recommendation.'
           : 'A Form & Field research note can appear here after the shop completes the checks.'}
       </p>
@@ -335,7 +342,7 @@ function MediatedStage({ preview }: { preview: boolean }) {
           have expired.
         </p>
       ) : null}
-      {data ? (
+      {data && !error ? (
         <>
           <SandboxedEvidence html={data} />
           <p>
@@ -363,9 +370,10 @@ function CollaborativeStage({
   const session = useSession(handoff ? sessionId : '')
   const [shopPrimary, setShopPrimary] = useState(false)
   const basePath = preview ? '/preview/collaborative' : '/portfolio/collaborative'
+  const sessionReady = Boolean(session.data) && !session.error
   const productSlug =
-    slug ?? session.data?.product?.slug ?? demonstrationSlug
-  const hasSession = Boolean(session.data)
+    slug ?? (sessionReady ? session.data?.product?.slug : undefined) ?? demonstrationSlug
+  const hasSession = sessionReady
 
   const prepared = (
     <aside
@@ -393,7 +401,7 @@ function CollaborativeStage({
           expired. The ordinary product controls remain available.
         </p>
       ) : null}
-      {session.data ? (
+      {sessionReady && session.data ? (
         <>
           <p>
             These notes come from work this shop actually recorded. Current

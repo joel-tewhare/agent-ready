@@ -5,15 +5,9 @@ import * as db from '../db/catalogue.ts'
 import { renderEvidenceHtml } from '../evidence-html.ts'
 import { sendProblem } from '../http/errors.ts'
 import { noStore } from '../http/headers.ts'
+import { negotiateEvidence } from '../http/negotiate.ts'
 
 const router = Router()
-
-function negotiate(acceptHeader: string | undefined) {
-  const accept = (acceptHeader ?? '*/*').toLowerCase()
-  if (accept.includes('text/html')) return 'html'
-  if (accept.includes('application/json') || accept.includes('*/*')) return 'json'
-  return null
-}
 
 router.get('/:id', async (req, res) => {
   noStore(res)
@@ -25,7 +19,7 @@ router.get('/:id', async (req, res) => {
       return
     }
 
-    const representation = negotiate(req.headers.accept)
+    const representation = negotiateEvidence(req.headers.accept)
     if (!representation) {
       sendProblem(
         res,

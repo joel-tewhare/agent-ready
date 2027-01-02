@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
+import type { AddressInfo } from 'node:net'
 import * as Path from 'node:path'
 import request from 'supertest'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
@@ -9,6 +10,8 @@ import { expireCredential, expireHandoff } from '../db/authority.ts'
 import { resetLimits } from '../http/limit.ts'
 import { researchFailpoint } from '../research-failpoint.ts'
 import server from '../server.ts'
+
+let listening: ReturnType<typeof server.listen> | undefined
 
 const clientId = 'form-and-field-demo-operator'
 const clientSecret = 'test-demo-client-secret'
@@ -38,6 +41,11 @@ beforeAll(async () => {
   await connection.migrate.latest()
   await connection.seed.run()
   await ensureDemoClient()
+  listening = await new Promise((resolve) => {
+    const started = server.listen(0, '127.0.0.1', () => resolve(started))
+  })
+  const address = listening?.address() as AddressInfo
+  process.env.AGENT_READY_RETAILER_ORIGIN = `http://127.0.0.1:${address.port}`
 })
 
 beforeEach(() => {
@@ -46,6 +54,13 @@ beforeEach(() => {
 })
 
 afterAll(async () => {
+  await new Promise<void>((resolve, reject) => {
+    if (!listening) {
+      resolve()
+      return
+    }
+    listening.close((error) => (error ? reject(error) : resolve()))
+  })
   await connection.destroy()
 })
 
@@ -172,10 +187,37 @@ describe('authority and representation', () => {
       .set('Host', 'localhost')
       .set('Accept', 'application/xml')
       .set('Authorization', `Bearer ${created.body.handoff.token}`)
+    const excludedHtml = await request(server)
+      .get(`/api/v1/evidence/${created.body.evidence.id}`)
+      .set('Host', 'localhost')
+      .set('Accept', 'text/html;q=0, application/json')
+      .set('Authorization', `Bearer ${created.body.handoff.token}`)
+    const jsonRange = await request(server)
+      .get(`/api/v1/evidence/${created.body.evidence.id}`)
+      .set('Host', 'localhost')
+      .set('Accept', 'application/*')
+      .set('Authorization', `Bearer ${created.body.handoff.token}`)
+    const htmlRange = await request(server)
+      .get(`/api/v1/evidence/${created.body.evidence.id}`)
+      .set('Host', 'localhost')
+      .set('Accept', 'text/*')
+      .set('Authorization', `Bearer ${created.body.handoff.token}`)
+    const browserAccept = await request(server)
+      .get(`/api/v1/evidence/${created.body.evidence.id}`)
+      .set('Host', 'localhost')
+      .set(
+        'Accept',
+        'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      )
+      .set('Authorization', `Bearer ${created.body.handoff.token}`)
     const unauthorisedHtml = await request(server)
       .get(`/api/v1/evidence/${created.body.evidence.id}`)
       .set('Host', 'localhost')
       .set('Accept', 'text/html')
+    const unauthorisedRange = await request(server)
+      .get(`/api/v1/evidence/${created.body.evidence.id}`)
+      .set('Host', 'localhost')
+      .set('Accept', 'application/*')
 
     expect(json.status).toBe(200)
     expect(json.body.evidence.id).toBe(created.body.evidence.id)
@@ -187,7 +229,68 @@ describe('authority and representation', () => {
     expect(html.headers.vary).toMatch(/Accept/)
     expect(html.headers['cache-control']).toMatch(/no-store/)
     expect(unsupported.status).toBe(406)
+    expect(excludedHtml.status).toBe(200)
+    expect(excludedHtml.body.evidence.id).toBe(created.body.evidence.id)
+    expect(jsonRange.status).toBe(200)
+    expect(jsonRange.body.evidence.id).toBe(created.body.evidence.id)
+    expect(htmlRange.status).toBe(200)
+    expect(htmlRange.headers['content-type']).toMatch(/text\/html/)
+    expect(browserAccept.status).toBe(200)
+    expect(browserAccept.headers['content-type']).toMatch(/text\/html/)
     expect(unauthorisedHtml.status).toBe(401)
+    expect(unauthorisedRange.status).toBe(401)
+  })
+
+  it('rejects invalid demonstration input without creating research records', async () => {
+    const beforeSessions = await connection('sessions').count({ count: '*' }).first()
+    const beforeEvidence = await connection('evidence').count({ count: '*' }).first()
+    const nullQuery = await request(server)
+      .post('/api/v1/demonstration/research')
+      .set('Host', 'localhost')
+      .send({ query: null, size: 'L', budgetNzd: 150 })
+    const arrayBody = await request(server)
+      .post('/api/v1/demonstration/research')
+      .set('Host', 'localhost')
+      .send([])
+    const invalidSize = await request(server)
+      .post('/api/v1/demonstration/research')
+      .set('Host', 'localhost')
+      .send({ query: 'relaxed linen', size: 'nope', budgetNzd: 150 })
+    const afterSessions = await connection('sessions').count({ count: '*' }).first()
+    const afterEvidence = await connection('evidence').count({ count: '*' }).first()
+
+    expect(nullQuery.status).toBe(400)
+    expect(arrayBody.status).toBe(400)
+    expect(invalidSize.status).toBe(400)
+    expect(Number(afterSessions?.count)).toBe(Number(beforeSessions?.count))
+    expect(Number(afterEvidence?.count)).toBe(Number(beforeEvidence?.count))
+  })
+
+  it('refuses a non-empty demonstration request with an unsupported content type', async () => {
+    const beforeSessions = await connection('sessions').count({ count: '*' }).first()
+    const beforeEvidence = await connection('evidence').count({ count: '*' }).first()
+    const response = await request(server)
+      .post('/api/v1/demonstration/research')
+      .set('Host', 'localhost')
+      .set('Content-Type', 'application/x-www-form-urlencoded')
+      .send('size=nope&budgetNzd=-1')
+    const afterSessions = await connection('sessions').count({ count: '*' }).first()
+    const afterEvidence = await connection('evidence').count({ count: '*' }).first()
+
+    expect(response.status).toBe(400)
+    expect(Number(afterSessions?.count)).toBe(Number(beforeSessions?.count))
+    expect(Number(afterEvidence?.count)).toBe(Number(beforeEvidence?.count))
+  })
+
+  it('runs the labelled default demonstration when fields are omitted', async () => {
+    const demo = await request(server)
+      .post('/api/v1/demonstration/research')
+      .set('Host', 'localhost')
+      .send({})
+
+    expect(demo.status).toBe(201)
+    expect(demo.body.product.id).toBe('linen-001')
+    expect(demo.body.handoff.token).toBeTruthy()
   })
 
   it('rejects invalid research input without creating a session', async () => {
@@ -283,9 +386,116 @@ describe('authority and representation', () => {
       .send({ query: 'relaxed linen', size: 'L', budgetNzd: 150 })
 
     expect(contract.status).toBe(200)
-    expect(contract.body.paths['/api/v1/research/run']).toBeTruthy()
+    expect(contract.body.paths['/api/v1/operator/token'].post.requestBody.content['application/json'].schema.required).toEqual([
+      'clientId',
+      'clientSecret',
+    ])
+    expect(contract.body.paths['/api/v1/research/run'].post.requestBody.content['application/json'].schema.required).toEqual([
+      'query',
+      'size',
+      'budgetNzd',
+    ])
+    expect(contract.body.paths['/api/v1/research/run'].post.security).toEqual([
+      { operatorCredential: ['research:run'] },
+    ])
+    expect(contract.body.paths['/api/v1/research/run'].post.responses['201']).toBeTruthy()
+    expect(contract.body.paths['/api/v1/research/run'].post.responses['401']).toBeTruthy()
     expect(demo.status).toBe(201)
     expect(demo.body.handoff.token).toBeTruthy()
+  })
+
+  it('has the demonstration runner issue and then present an operator credential', async () => {
+    const originalFetch = globalThis.fetch
+    const calls: { path: string; method: string; authorised: boolean }[] = []
+    globalThis.fetch = async (input, init) => {
+      const url = new URL(String(input))
+      const headers = new Headers(init?.headers)
+      calls.push({
+        path: url.pathname,
+        method: (init?.method ?? 'GET').toUpperCase(),
+        authorised: Boolean(headers.get('authorization')),
+      })
+      return originalFetch(input, init)
+    }
+
+    try {
+      const demo = await request(server)
+        .post('/api/v1/demonstration/research')
+        .set('Host', 'localhost')
+        .send({ query: 'relaxed linen', size: 'L', budgetNzd: 150 })
+
+      expect(demo.status).toBe(201)
+      expect(calls).toEqual([
+        { path: '/openapi.json', method: 'GET', authorised: false },
+        { path: '/api/v1/operator/token', method: 'POST', authorised: false },
+        { path: '/api/v1/research/run', method: 'POST', authorised: true },
+      ])
+    } finally {
+      globalThis.fetch = originalFetch
+    }
+  })
+
+  it('does not let the demonstration runner bypass a broken published research path', async () => {
+    const originalFetch = globalThis.fetch
+    const before = await connection('sessions').count({ count: '*' }).first()
+    globalThis.fetch = async (input, init) => {
+      const url = new URL(String(input))
+      const response = await originalFetch(input, init)
+      if (url.pathname !== '/openapi.json') return response
+      const document = await response.json()
+      document.paths['/api/v1/research/missing'] = document.paths['/api/v1/research/run']
+      delete document.paths['/api/v1/research/run']
+      return new Response(JSON.stringify(document), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    }
+
+    try {
+      const demo = await request(server)
+        .post('/api/v1/demonstration/research')
+        .set('Host', 'localhost')
+        .send({ query: 'relaxed linen', size: 'L', budgetNzd: 150 })
+      const after = await connection('sessions').count({ count: '*' }).first()
+
+      expect(demo.status).toBe(500)
+      expect(Number(after?.count)).toBe(Number(before?.count))
+    } finally {
+      globalThis.fetch = originalFetch
+    }
+  })
+
+  it('does not let the demonstration runner bypass a refused protected research operation', async () => {
+    const originalFetch = globalThis.fetch
+    const before = await connection('sessions').count({ count: '*' }).first()
+    globalThis.fetch = async (input, init) => {
+      const url = new URL(String(input))
+      if (url.pathname === '/api/v1/research/run') {
+        return new Response(
+          JSON.stringify({
+            type: 'about:blank',
+            title: 'Authority required',
+            status: 401,
+            detail: 'Delegated research requires an operator credential.',
+          }),
+          { status: 401, headers: { 'Content-Type': 'application/json' } },
+        )
+      }
+      return originalFetch(input, init)
+    }
+
+    try {
+      const demo = await request(server)
+        .post('/api/v1/demonstration/research')
+        .set('Host', 'localhost')
+        .send({ query: 'relaxed linen', size: 'L', budgetNzd: 150 })
+      const after = await connection('sessions').count({ count: '*' }).first()
+
+      expect(demo.status).toBe(500)
+      expect(Number(after?.count)).toBe(Number(before?.count))
+    } finally {
+      globalThis.fetch = originalFetch
+    }
   })
 
   it('does not expose the demonstration client secret through public surfaces', async () => {
