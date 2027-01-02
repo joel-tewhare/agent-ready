@@ -1,9 +1,21 @@
 import { Link } from 'react-router'
 import { useRunResearch } from '../hooks/useCatalogue.ts'
+import { rememberResearch } from '../lib/journey.ts'
 import { formatCheckedAt, outcomeLabel } from '../lib/presentation.ts'
+import { useEffect } from 'react'
 
 export default function ReviewPage() {
   const research = useRunResearch()
+
+  useEffect(() => {
+    if (research.data?.sessionId) {
+      rememberResearch(
+        research.data.sessionId,
+        research.data.evidence?.id ?? null,
+        research.data.handoff?.token ?? null,
+      )
+    }
+  }, [research.data])
 
   return (
     <section className="page review-page">
@@ -59,14 +71,7 @@ export default function ReviewPage() {
               Open the research note
             </Link>
             {' · '}
-            <Link to={`/continue/${research.data.sessionId}`}>
-              Continue with this session
-            </Link>
-          </p>
-          <p>
-            Established web behaviour: catalogue, routing, and recorded checks.
-            Simulated: the reviewer stands in for an external operator. No live
-            AI host is connected.
+            <Link to="/continue">Continue with this research</Link>
           </p>
         </div>
       ) : null}

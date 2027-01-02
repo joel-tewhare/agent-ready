@@ -189,12 +189,51 @@ export default function PortfolioNotesPage() {
       </section>
 
       <section>
+        <h2>How the retailer is operated</h2>
+        <p>
+          Form & Field publishes a capability contract for its catalogue and
+          research operations. The simulated operator reads that contract and
+          invokes the named operations. Public catalogue information stays
+          public. Research, evidence, and activity are protected.
+        </p>
+        <p>
+          The external identity ecosystem is simulated. A local issuer verifies
+          a seeded demonstration client credential, then issues a short-lived
+          scoped operator credential. Visiting a delegated page is not
+          authority. The demonstration client credential stays on the server.
+        </p>
+        <p>
+          Evidence is one retailer record. The same record can be read as JSON
+          or as a Form & Field note. Mediated receipt places that note in an
+          isolated frame. Continuation uses a separate expiring handoff. A
+          research session identifier is not continuation authority. Research
+          is still not a purchase.
+        </p>
+      </section>
+
+      <section>
+        <h2>Security considerations</h2>
+        <p>
+          Handoffs can be reused until they expire, so a copied token can be
+          replayed during that short period. Tokens are unguessable, stored only
+          as hashes, omitted from logs, and kept out of shared caches. Stronger
+          production alternatives include single-use redemption into a
+          limited-purpose browser session.
+        </p>
+        <p>
+          The seeded demonstration client credential is a local stand-in, not a
+          production secret. Demonstration services answer this computer only.
+        </p>
+      </section>
+
+      <section>
         <h2>Limitations and boundaries</h2>
         <p>
           This project does not connect a live external AI host, take payment,
-          or treat a referral, session link, portfolio action, or preview as
-          authority. Simulated environments stay labelled. Direct Form & Field
-          use remains complete without Agent-Ready explanation.
+          or treat a referral, session link, portfolio action, preview, or
+          frontend route as authority. Simulated environments stay labelled.
+          Direct Form & Field use remains complete without Agent-Ready
+          explanation.
         </p>
       </section>
 

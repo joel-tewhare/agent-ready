@@ -1,7 +1,7 @@
 # Plan
 
 Work: secure-experience-architecture
-Status: draft
+Status: accepted
 Related: docs/briefs/agent-ready.md, docs/briefs/contextual-portfolio-experience.md, docs/briefs/project-entrance-and-experience-structure.md, docs/architecture/system-model.md, docs/investigations/secure-experience-architecture.md
 Supersedes: none
 
@@ -125,6 +125,12 @@ Primary: quiet experience wording for genuine refusal and expiry states; notes c
 - `npm run build`
 - Targeted positive checks: public catalogue read; operator research with a valid credential; negotiated evidence HTML and JSON for the same record; continuation with a valid unexpired handoff; OpenAPI document describing the live operations.
 - Targeted negative checks: spoofed referral grants no authority; session identifier alone is refused; missing, expired, or insufficient credential is refused; missing or expired handoff is refused; client-supplied session activity write is refused; unscoped activity listing is refused; invalid research input creates no session or evidence; repeated automated research is bounded; non-local requests are refused.
+- The seeded demonstration client credential is not exposed through browser bundles, public configuration, or ordinary frontend requests.
+- Record-level authorisation refuses a valid credential or handoff that attempts to access an unrelated protected record.
+- Content negotiation returns the requested evidence representation, refuses unsupported representations, sends appropriate `Vary` and cache controls, and applies the same authorisation to HTML and JSON.
+- A failure during research persistence rolls back session, activity, and evidence writes. Invalid-input rejection alone is not sufficient proof of atomicity.
+- Browser-enforced sandbox isolation is verified. If messaging is implemented, unauthorised messages are refused.
+- Credential and handoff leakage protections are verified for logs, caching, and referrers.
 - Rendered inspection of the five experiences, sandboxed mediated evidence, continuation states, Form & Field shopper paths, and Project Notes, including a narrow layout.
 - Journey inspection from direct shopping, referred arrival, delegated research through the published contract, mediated receipt of sandboxed evidence, collaborative continuation with a valid handoff, notes and return, and refusal when authority is missing or expired.
 - Human use of the evolved demonstration after closeout.

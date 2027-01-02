@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import {
-  useEvidence,
+  useEvidenceHtml,
   useProduct,
   useRunResearch,
   useSession,
 } from '../hooks/useCatalogue.ts'
 import {
   readRememberedEvidence,
+  readRememberedHandoff,
   readRememberedSession,
   rememberResearch,
 } from '../lib/journey.ts'
@@ -21,9 +22,9 @@ import {
 import type { ContextId } from '../lib/contexts.ts'
 import AssistantShell from './AssistantShell.tsx'
 import CataloguePage from './CataloguePage.tsx'
-import EvidenceNote from './EvidenceNote.tsx'
 import ProductPage from './ProductPage.tsx'
 import RetailerChrome from './RetailerChrome.tsx'
+import SandboxedEvidence from './SandboxedEvidence.tsx'
 
 const capabilities = [
   'Search catalogue',
@@ -54,6 +55,7 @@ export default function EnvironmentStage({
       rememberResearch(
         research.data.sessionId,
         research.data.evidence?.id ?? null,
+        research.data.handoff?.token ?? null,
       )
     }
   }, [research.data])
@@ -97,7 +99,10 @@ function DelegatedStage({
   const noteHref = preview ? '/preview/mediated' : '/portfolio/mediated'
   const rememberedSessionId = readRememberedSession() ?? ''
   const rememberedEvidenceId = readRememberedEvidence()
-  const restored = useSession(research.data ? '' : rememberedSessionId)
+  const rememberedHandoff = readRememberedHandoff()
+  const restored = useSession(
+    research.data || !rememberedHandoff ? '' : rememberedSessionId,
+  )
   const activity = research.data?.activity ?? restored.data?.activity
   const evidenceReady = Boolean(
     research.data?.evidence ||
@@ -298,7 +303,8 @@ function ReferredStage({
 
 function MediatedStage({ preview }: { preview: boolean }) {
   const evidenceId = readRememberedEvidence() ?? ''
-  const { data, isLoading, error } = useEvidence(evidenceId)
+  const handoff = readRememberedHandoff()
+  const { data, isLoading, error } = useEvidenceHtml(evidenceId)
   const continueHref = preview
     ? '/preview/collaborative'
     : '/portfolio/collaborative'
@@ -310,31 +316,34 @@ function MediatedStage({ preview }: { preview: boolean }) {
   return (
     <AssistantShell>
       <p className="bubble bubble-assistant">
-        {data?.product
+        {data
           ? 'Form & Field sent its research note. This is the shop’s record of checks, not a simple recommendation.'
           : 'A Form & Field research note can appear here after the shop completes the checks.'}
       </p>
-      {!evidenceId ? (
+      {!evidenceId || !handoff ? (
         <p className="status">
           No retailer research note is available yet.{' '}
           <Link to={researchHref}>Run the retailer checks</Link>
         </p>
       ) : null}
-      {evidenceId && isLoading ? (
+      {evidenceId && handoff && isLoading ? (
         <p className="status">Loading the retailer research note…</p>
       ) : null}
-      {evidenceId && (error || (!isLoading && !data?.product)) ? (
-        <p className="status">The retailer research note could not be loaded.</p>
+      {evidenceId && handoff && (error || (!isLoading && !data)) ? (
+        <p className="status">
+          The retailer research note could not be opened. The continuation may
+          have expired.
+        </p>
       ) : null}
-      {data?.product ? (
-        <EvidenceNote
-          evidence={data.evidence}
-          product={data.product}
-          currentAvailability={data.currentAvailability}
-          continueHref={continueHref}
-          productHref={productLink}
-          compact
-        />
+      {data ? (
+        <>
+          <SandboxedEvidence html={data} />
+          <p>
+            <Link to={continueHref}>Continue on the site</Link>
+            {' · '}
+            <Link to={productLink}>View the product</Link>
+          </p>
+        </>
       ) : null}
     </AssistantShell>
   )
@@ -350,7 +359,8 @@ function CollaborativeStage({
   preview: boolean
 }) {
   const sessionId = readRememberedSession() ?? ''
-  const session = useSession(sessionId)
+  const handoff = readRememberedHandoff()
+  const session = useSession(handoff ? sessionId : '')
   const [shopPrimary, setShopPrimary] = useState(false)
   const basePath = preview ? '/preview/collaborative' : '/portfolio/collaborative'
   const productSlug =
@@ -366,17 +376,21 @@ function CollaborativeStage({
       }
     >
       <p className="eyebrow">Prepared research</p>
-      {!sessionId ? (
+      {!sessionId || !handoff ? (
         <p>
           No prepared research is attached to this visit. The ordinary product
           controls remain available.
         </p>
       ) : null}
-      {sessionId && session.isLoading ? <p>Loading prepared research…</p> : null}
-      {sessionId && (session.error || (!session.isLoading && !session.data)) ? (
+      {sessionId && handoff && session.isLoading ? (
+        <p>Loading prepared research…</p>
+      ) : null}
+      {sessionId &&
+      handoff &&
+      (session.error || (!session.isLoading && !session.data)) ? (
         <p>
-          No prepared research was found for this visit. The ordinary product
-          controls remain available.
+          Prepared research could not be opened. The continuation may have
+          expired. The ordinary product controls remain available.
         </p>
       ) : null}
       {session.data ? (

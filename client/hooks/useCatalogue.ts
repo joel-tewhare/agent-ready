@@ -2,11 +2,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   checkAvailability,
   getEvidence,
+  getEvidenceHtml,
   getProduct,
   getProducts,
   getSession,
   runResearch,
 } from '../apis/catalogue.ts'
+import { readRememberedHandoff } from '../lib/journey.ts'
 
 export function useProducts() {
   return useQuery({ queryKey: ['products'], queryFn: getProducts })
@@ -21,19 +23,31 @@ export function useProduct(slug: string) {
 }
 
 export function useEvidence(id: string) {
+  const handoff = readRememberedHandoff()
   return useQuery({
-    queryKey: ['evidence', id],
-    queryFn: () => getEvidence(id),
-    enabled: Boolean(id),
+    queryKey: ['evidence', id, handoff],
+    queryFn: () => getEvidence(id, handoff),
+    enabled: Boolean(id && handoff),
+    retry: false,
+  })
+}
+
+export function useEvidenceHtml(id: string) {
+  const handoff = readRememberedHandoff()
+  return useQuery({
+    queryKey: ['evidence-html', id, handoff],
+    queryFn: () => getEvidenceHtml(id, handoff),
+    enabled: Boolean(id && handoff),
     retry: false,
   })
 }
 
 export function useSession(id: string) {
+  const handoff = readRememberedHandoff()
   return useQuery({
-    queryKey: ['session', id],
-    queryFn: () => getSession(id),
-    enabled: Boolean(id),
+    queryKey: ['session', id, handoff],
+    queryFn: () => getSession(id, handoff),
+    enabled: Boolean(id && handoff),
     retry: false,
   })
 }

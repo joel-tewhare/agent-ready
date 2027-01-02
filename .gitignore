@@ -6,6 +6,7 @@
 
 # SQLite DBs
 *.sqlite3
+server/db/demo-client.secret
 
 # Build products
 /dist

@@ -1,11 +1,18 @@
 const sessionKey = 'agent-ready.sessionId'
 const evidenceKey = 'agent-ready.evidenceId'
+const handoffKey = 'agent-ready.handoff'
 const guidedPathKey = 'agent-ready.guidedPath'
 
-export function rememberResearch(sessionId: string, evidenceId: string | null) {
+export function rememberResearch(
+  sessionId: string,
+  evidenceId: string | null,
+  handoffToken: string | null,
+) {
   sessionStorage.setItem(sessionKey, sessionId)
   if (evidenceId) sessionStorage.setItem(evidenceKey, evidenceId)
   else sessionStorage.removeItem(evidenceKey)
+  if (handoffToken) sessionStorage.setItem(handoffKey, handoffToken)
+  else sessionStorage.removeItem(handoffKey)
 }
 
 export function readRememberedSession() {
@@ -14,6 +21,10 @@ export function readRememberedSession() {
 
 export function readRememberedEvidence() {
   return sessionStorage.getItem(evidenceKey)
+}
+
+export function readRememberedHandoff() {
+  return sessionStorage.getItem(handoffKey)
 }
 
 export function rememberGuidedPath(path: string) {
