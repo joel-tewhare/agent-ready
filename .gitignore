@@ -19,3 +19,6 @@ server/db/demo-client.secret
 
 # Agentic workflow docs
 /.agentic-v2/*
+
+# Local demonstration credential
+/server/db/demo-client.secret
