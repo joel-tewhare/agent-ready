@@ -1,19 +1,36 @@
-import { Link, useParams } from 'react-router'
+import { Link } from 'react-router'
 import { useSession } from '../hooks/useCatalogue.ts'
+import { readRememberedHandoff, readRememberedSession } from '../lib/journey.ts'
 import { formatCheckedAt, outcomeLabel } from '../lib/presentation.ts'
 
 export default function ContinuePage() {
-  const { sessionId = '' } = useParams()
+  const sessionId = readRememberedSession() ?? ''
+  const handoff = readRememberedHandoff()
   const { data, isLoading, error } = useSession(sessionId)
+
+  if (!handoff || !sessionId) {
+    return (
+      <section className="page">
+        <h1>No prepared research was found</h1>
+        <p>
+          Continuation opens only with current authority for recorded research.
+          You can still browse the collection directly.
+        </p>
+        <p>
+          <Link to="/shop">Go to the collection</Link>
+        </p>
+      </section>
+    )
+  }
 
   if (isLoading) return <p className="status">Looking for prepared research…</p>
   if (error || !data) {
     return (
       <section className="page">
-        <h1>No prepared research was found</h1>
+        <h1>Prepared research could not be opened</h1>
         <p>
-          This continuation link does not open a session. You can still browse
-          the collection directly.
+          The continuation may have expired, or it does not belong to this
+          research. You can still browse the collection directly.
         </p>
         <p>
           <Link to="/shop">Go to the collection</Link>

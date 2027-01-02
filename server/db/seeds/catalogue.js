@@ -63,9 +63,11 @@ const products = [
 const sizes = ['XS', 'S', 'M', 'L', 'XL']
 
 export async function seed(knex) {
+  await knex('handoffs').del()
   await knex('evidence').del()
   await knex('activity').del()
   await knex('sessions').del()
+  await knex('operator_credentials').del()
   await knex('inventory').del()
   await knex('products').del()
 

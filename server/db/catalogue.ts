@@ -31,15 +31,15 @@ export async function getProductBySlug(slug: string) {
   return row ? mapProduct(row) : null
 }
 
-export async function getProductById(id: string) {
-  const row = await db('products').where({ id }).first()
+export async function getProductById(id: string, trx: typeof db = db) {
+  const row = await trx('products').where({ id }).first()
   return row ? mapProduct(row) : null
 }
 
 const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL']
 
 export async function searchProducts(query: string) {
-  const term = `%${query.trim().toLowerCase()}%`
+  const term = `%${query.trim().toLowerCase().replace(/[%_]/g, '')}%`
   const rows = await db('products')
     .where((builder) => {
       builder
@@ -68,9 +68,10 @@ export async function getInventory(productId: string) {
 export async function checkAvailability(
   productId: string,
   size: string,
+  trx: typeof db = db,
 ): Promise<AvailabilityResult> {
   const checkedAt = new Date().toISOString()
-  const product = await getProductById(productId)
+  const product = await getProductById(productId, trx)
   if (!product) {
     return {
       productId,
@@ -82,7 +83,7 @@ export async function checkAvailability(
     }
   }
 
-  const row = await db('inventory').where({ product_id: productId, size }).first()
+  const row = await trx('inventory').where({ product_id: productId, size }).first()
   if (!row) {
     return {
       productId,
@@ -106,25 +107,33 @@ export async function checkAvailability(
   }
 }
 
-export async function createSession(input: {
-  id: string
-  productId: string | null
-  requestedSize: string | null
-  budgetNzd: number | null
-}) {
+export async function createSession(
+  input: {
+    id: string
+    productId: string | null
+    requestedSize: string | null
+    budgetNzd: number | null
+    credentialId: string | null
+  },
+  trx: typeof db = db,
+) {
   const createdAt = new Date().toISOString()
-  await db('sessions').insert({
+  await trx('sessions').insert({
     id: input.id,
     product_id: input.productId,
     requested_size: input.requestedSize,
     budget_nzd: input.budgetNzd,
+    credential_id: input.credentialId,
     created_at: createdAt,
   })
-  return getSession(input.id)
+  return getSession(input.id, trx)
 }
 
-export async function getSession(id: string): Promise<ResearchSession | null> {
-  const row = await db('sessions').where({ id }).first()
+export async function getSession(
+  id: string,
+  trx: typeof db = db,
+): Promise<ResearchSession | null> {
+  const row = await trx('sessions').where({ id }).first()
   if (!row) return null
   return {
     id: String(row.id),
@@ -132,17 +141,21 @@ export async function getSession(id: string): Promise<ResearchSession | null> {
     requestedSize: row.requested_size ? String(row.requested_size) : null,
     budgetNzd: row.budget_nzd == null ? null : Number(row.budget_nzd),
     createdAt: String(row.created_at),
+    credentialId: row.credential_id ? String(row.credential_id) : null,
   }
 }
 
-export async function addActivity(input: {
-  sessionId: string | null
-  kind: string
-  summary: string
-  outcome: ActivityEvent['outcome']
-}) {
+export async function addActivity(
+  input: {
+    sessionId: string | null
+    kind: string
+    summary: string
+    outcome: ActivityEvent['outcome']
+  },
+  trx: typeof db = db,
+) {
   const createdAt = new Date().toISOString()
-  const [id] = await db('activity').insert({
+  const [id] = await trx('activity').insert({
     session_id: input.sessionId,
     kind: input.kind,
     summary: input.summary,
@@ -159,9 +172,8 @@ export async function addActivity(input: {
   }
 }
 
-export async function listActivity(sessionId?: string) {
-  const query = db('activity').select().orderBy('id')
-  if (sessionId) query.where({ session_id: sessionId })
+export async function listActivity(sessionId: string, trx: typeof db = db) {
+  const query = trx('activity').select().orderBy('id').where({ session_id: sessionId })
   const rows = await query
   return rows.map(
     (row): ActivityEvent => ({
@@ -175,8 +187,8 @@ export async function listActivity(sessionId?: string) {
   )
 }
 
-export async function saveEvidence(record: EvidenceRecord) {
-  await db('evidence').insert({
+export async function saveEvidence(record: EvidenceRecord, trx: typeof db = db) {
+  await trx('evidence').insert({
     id: record.id,
     session_id: record.sessionId,
     product_id: record.productId,
@@ -192,8 +204,11 @@ export async function saveEvidence(record: EvidenceRecord) {
   return record
 }
 
-export async function getEvidence(id: string): Promise<EvidenceRecord | null> {
-  const row = await db('evidence').where({ id }).first()
+export async function getEvidence(
+  id: string,
+  trx: typeof db = db,
+): Promise<EvidenceRecord | null> {
+  const row = await trx('evidence').where({ id }).first()
   if (!row) return null
   return {
     id: String(row.id),

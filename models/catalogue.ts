@@ -31,6 +31,7 @@ export interface ResearchSession {
   requestedSize: string | null
   budgetNzd: number | null
   createdAt: string
+  credentialId: string | null
 }
 
 export interface AvailabilityResult {

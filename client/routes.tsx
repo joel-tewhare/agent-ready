@@ -22,7 +22,7 @@ export default createRoutesFromElements(
         element={<ProductPage collectionHref="/shop" />}
       />
       <Route path="evidence/:id" element={<EvidencePage />} />
-      <Route path="continue/:sessionId" element={<ContinuePage />} />
+      <Route path="continue" element={<ContinuePage />} />
       <Route path="review" element={<ReviewPage />} />
     </Route>
     <Route path="portfolio" element={<PortfolioLayout />}>

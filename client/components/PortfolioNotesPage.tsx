@@ -189,12 +189,86 @@ export default function PortfolioNotesPage() {
       </section>
 
       <section>
+        <h2>How the retailer is operated</h2>
+        <p>
+          Form & Field publishes a capability contract for its catalogue and
+          research operations. The simulated operator is a bounded local
+          runner. It reads that published contract, authenticates with a
+          server-held demonstration client credential, obtains a short-lived
+          operator credential through the published issuance operation, and
+          then invokes the published protected research operation with that
+          credential. Public catalogue information stays public. Research,
+          evidence, and activity are protected. A local demonstration trigger
+          can start that runner. The trigger is not itself authority.
+        </p>
+        <p>
+          The external identity ecosystem is simulated. Visiting a delegated
+          page is not authority. The demonstration client credential stays on
+          the server. This project does not provide a general-purpose OpenAPI
+          execution engine.
+        </p>
+        <p>
+          Evidence is one retailer record. The same record can be read as JSON
+          or as a Form & Field note, according to the request’s media
+          preferences. Mediated receipt places that note in an isolated frame.
+          Continuation uses a separate expiring handoff. A research session
+          identifier is not continuation authority. Research is still not a
+          purchase.
+        </p>
+      </section>
+
+      <section>
+        <h2>Security considerations</h2>
+        <p>
+          Handoffs can be reused until they expire, so a copied token can be
+          replayed during that short period. The server stores operator
+          credentials and handoffs as hashes, omits reusable tokens from logs,
+          and keeps protected responses out of shared caches. The browser keeps
+          the current handoff in tab session storage so continuation can be
+          reused until expiry. That browser-held value is real authority, not
+          ordinary presentation memory. Stronger production alternatives
+          include single-use redemption into a limited-purpose browser session.
+        </p>
+        <p>
+          The seeded demonstration client credential is a local stand-in, not a
+          production secret. Demonstration services answer this computer only.
+          Local development serving does not expose the demonstration
+          credential file or the protected database.
+        </p>
+      </section>
+
+      <section>
+        <h2>Security proof</h2>
+        <p>
+          The demonstration checks that public catalogue reads stay public;
+          missing, expired, or unrelated authority is refused; a session
+          identifier alone does not open continuation or evidence; invalid
+          JSON research input, a non-empty demonstration request in an
+          unsupported format, and failed writes leave no research records;
+          evidence negotiation honours explicit JSON, HTML, exclusions, and
+          compatible media ranges with the same access rule; the local
+          demonstration
+          runner obtains an operator credential and presents it to the
+          protected research operation; and a refused or unpublished protected
+          operation cannot be completed by that runner.
+        </p>
+        <p>
+          These checks cover the local portfolio demonstration. They are not
+          production assurance, a live identity review, or proof against a
+          copied handoff before expiry.
+        </p>
+      </section>
+
+      <section>
         <h2>Limitations and boundaries</h2>
         <p>
           This project does not connect a live external AI host, take payment,
-          or treat a referral, session link, portfolio action, or preview as
-          authority. Simulated environments stay labelled. Direct Form & Field
-          use remains complete without Agent-Ready explanation.
+          or treat a referral, session link, portfolio action, preview, or
+          frontend route as authority. Simulated environments stay labelled.
+          Direct Form & Field use remains complete without Agent-Ready
+          explanation. In this local demonstration, automated research limits
+          can retain expired in-memory entries until the process ends. That
+          residual does not change the accepted local scope.
         </p>
       </section>
 

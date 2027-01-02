@@ -26,7 +26,7 @@ Get started from `/` opens the guided experience at `/portfolio/direct`. Project
 
 `/review` is off the shopper path. It repeats a controlled research request against the shop catalogue: search, product retrieval, size check, and delivery calculation. Outcomes come from those checks. No live AI host is connected.
 
-After a run, open the research note and the continuation link from that page.
+After a run, open the research note and continue from that page. Continuation uses a short-lived handoff, not the research session identifier.
 
 ## Checks
 

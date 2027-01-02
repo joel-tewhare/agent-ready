@@ -1,6 +1,8 @@
 import { Router } from 'express'
 
 import * as db from '../db/catalogue.ts'
+import { sendProblem } from '../http/errors.ts'
+import { readBoundedString } from '../http/validate.ts'
 
 const router = Router()
 
@@ -10,30 +12,23 @@ router.get('/', async (_req, res) => {
     res.json({ products })
   } catch (error) {
     console.error(error)
-    res.status(500).json({ message: 'The catalogue could not be loaded.' })
+    sendProblem(res, 500, 'Catalogue unavailable', 'The catalogue could not be loaded.')
   }
 })
 
 router.get('/search', async (req, res) => {
   try {
-    const query = String(req.query.q ?? '')
+    const raw = req.query.q == null ? '' : String(req.query.q)
+    if (raw.length > 80) {
+      sendProblem(res, 400, 'Invalid search', 'The search query is too long.')
+      return
+    }
+    const query = raw ? readBoundedString(raw, 80) ?? '' : ''
     const products = query ? await db.searchProducts(query) : await db.listProducts()
-    await db.addActivity({
-      sessionId: null,
-      kind: 'search',
-      summary: query
-        ? `Catalogue searched for “${query}”. ${products.length} ${
-            products.length === 1 ? 'product' : 'products'
-          } returned.`
-        : `Catalogue listed. ${products.length} ${
-            products.length === 1 ? 'product' : 'products'
-          } returned.`,
-      outcome: 'recorded',
-    })
     res.json({ products, query })
   } catch (error) {
     console.error(error)
-    res.status(500).json({ message: 'The search could not be completed.' })
+    sendProblem(res, 500, 'Search unavailable', 'The search could not be completed.')
   }
 })
 
@@ -41,14 +36,14 @@ router.get('/:slug', async (req, res) => {
   try {
     const product = await db.getProductBySlug(req.params.slug)
     if (!product) {
-      res.status(404).json({ message: 'This product is not in the catalogue.' })
+      sendProblem(res, 404, 'Unknown product', 'This product is not in the catalogue.')
       return
     }
     const inventory = await db.getInventory(product.id)
     res.json({ product, inventory })
   } catch (error) {
     console.error(error)
-    res.status(500).json({ message: 'The product could not be loaded.' })
+    sendProblem(res, 500, 'Product unavailable', 'The product could not be loaded.')
   }
 })
 

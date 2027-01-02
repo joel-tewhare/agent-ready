@@ -9,6 +9,10 @@ import type {
 
 const rootURL = new URL(`/api/v1`, document.baseURI)
 
+function authorised(token: string | null) {
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
+
 export async function getProducts(): Promise<Product[]> {
   const response = await request.get(`${rootURL}/products`)
   return response.body.products as Product[]
@@ -27,13 +31,16 @@ export async function runResearch(input?: {
   size?: string
   budgetNzd?: number
 }) {
-  const response = await request.post(`${rootURL}/research/run`).send(input ?? {})
+  const response = await request
+    .post(`${rootURL}/demonstration/research`)
+    .send(input ?? {})
   return response.body as {
     sessionId: string
     evidence: EvidenceRecord | null
     product?: Product
     availability?: AvailabilityResult
     activity?: ActivityEvent[]
+    handoff?: { token: string; expiresAt: string; purpose: string }
     message?: string
   }
 }
@@ -45,8 +52,11 @@ export async function checkAvailability(productId: string, size: string) {
   return response.body as { result: AvailabilityResult; summary: string }
 }
 
-export async function getEvidence(id: string) {
-  const response = await request.get(`${rootURL}/research/evidence/${id}`)
+export async function getEvidence(id: string, handoff: string | null) {
+  const response = await request
+    .get(`${rootURL}/evidence/${id}`)
+    .set('Accept', 'application/json')
+    .set(authorised(handoff))
   return response.body as {
     evidence: EvidenceRecord
     product: Product
@@ -55,8 +65,18 @@ export async function getEvidence(id: string) {
   }
 }
 
-export async function getSession(id: string) {
-  const response = await request.get(`${rootURL}/research/sessions/${id}`)
+export async function getEvidenceHtml(id: string, handoff: string | null) {
+  const response = await request
+    .get(`${rootURL}/evidence/${id}`)
+    .set('Accept', 'text/html')
+    .set(authorised(handoff))
+  return response.text
+}
+
+export async function getSession(id: string, handoff: string | null) {
+  const response = await request
+    .get(`${rootURL}/research/sessions/${id}`)
+    .set(authorised(handoff))
   return response.body as {
     session: ResearchSession
     product: Product | null
